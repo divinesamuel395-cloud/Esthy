@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Esther ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      color: #38bdf8;
+    }
+
+    p {
+      margin-top: 15px;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .highlight {
+      color: #f472b6;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: black;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    .slideshow {
+      margin-top: 20px;
+      position: relative;
+      height: 200px;
+    }
+
+    .slideshow img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      position: absolute;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .slideshow img.active {
+      opacity: 1;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>Hey Esther ❤️</h1>
+    <p id="message">Click below...</p>
+
+    <button onclick="startExperience()">Open My Heart</button>
+    <button onclick="toggleMusic()">Play / Pause Music 🎵</button>
+
+    <div class="slideshow">
+      <img src="./photo_2026-03-21_11-14-24.jpg" class="slide active">
+      <img src="./photo_2026-03-21_11-11-21.jpg" class="slide">
+      <img src="./photo_2026-03-21_11-14-10.jpg" class="slide">
+    </div>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  let musicPlaying = false;
+
+  function startExperience() {
+    document.getElementById("message").innerHTML =
+      "Esther...<br><br>" +
+
+      "I may just be a front-end developer, but everything I'm becoming is because of you.<br><br>" +
+
+      "When I doubted myself, you believed in me. When I felt stuck, you pushed me forward.<br><br>" +
+
+      "Your love and support are <span class='highlight'>different</span>... rare.<br><br>" +
+
+      "You make me want to reach the top — not just for me, but for you.<br><br>" +
+
+      "Every line of code I write is me building a better future for us.<br><br>" +
+
+      "Thank you for never giving up on me ❤️";
+
+    
+    startSlideshow();
+  }
+
+  function toggleMusic() {
+    const music = document.getElementById("bgMusic");
+
+    if (music.paused) {
+      music.play();
+      musicPlaying = true;
+    } else {
+      music.pause();
+      musicPlaying = false;
+    }
+  }
+
+  function playMusic() {
+    const music = document.getElementById("bgMusic");
+    music.play();
+  }
+
+  // SLIDESHOW
+  let index = 1;
+
+  function startSlideshow() {
+    const slides = document.querySelectorAll(".slide");
+
+    setInterval(() => {
+      slides[index].classList.remove("active");
+      index = (index + 1) % slides.length;
+      slides[index].classList.add("active");
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
